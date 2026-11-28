@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre journée - Astride</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fff5f7;color:#3a2a2a;text-align:center;padding-bottom:60px}
+header{padding:40px 20px;background:linear-gradient(135deg,#ff758c,#ffb199);color:white}
+h1{font-size:30px}
+h2{font-size:22px;color:#c9184a;margin:35px 0 10px}
+p{font-size:16px;line-height:1.5;padding:0 20px}
+.choix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px}
+.bouton{background:white;border:2px solid #ff8fa3;border-radius:20px;padding:18px 10px;width:160px;cursor:pointer;font-size:16px}
+.bouton.choisi{background:#c9184a;color:white;border-color:#c9184a}
+textarea{width:90%;max-width:340px;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px}
+button.envoyer{background:#c9184a;color:white;border:none;padding:15px 30px;border-radius:30px;font-size:17px;margin-top:20px;cursor:pointer}
+#resultat{display:none;background:white;margin:20px;border-radius:20px;padding:20px;border:2px solid #ff8fa3}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Notre journée ❤️</h1>
+<p>Mon amour, c'est toi qui décides.<br>Choisis le jour et l'endroit qui te convient le mieux.</p>
+</header>
+
+<h2>1. Quel jour te convient le mieux ?</h2>
+<div class="choix" data-q="Jour">
+<div class="bouton" onclick="choisir(this)">📅 Samedi 12 décembre</div>
+<div class="bouton" onclick="choisir(this)">📅 Samedi 19 décembre</div>
+<div class="bouton" onclick="choisir(this)">🤷 Les deux me vont, tu choisis</div>
+</div>
+
+<h2>2. On se voit où ?</h2>
+<div class="choix" data-q="Lieu">
+<div class="bouton" onclick="choisir(this)">🚲 Vélo<br><small>On sort, on se promène</small></div>
+<div class="bouton" onclick="choisir(this)">🏢 Appartement<br><small>Tranquille, juste nous deux</small></div>
+<div class="bouton" onclick="choisir(this)">🏠 Chez nous<br><small>À la maison, comme en famille</small></div>
+</div>
+
+<h2>3. À quelle heure tu veux qu'on se voie ?</h2>
+<div class="choix" data-q="Heure">
+<div class="bouton" onclick="choisir(this)">🌅 Le matin, tôt</div>
+<div class="bouton" onclick="choisir(this)">☀️ À midi</div>
+<div class="bouton" onclick="choisir(this)">🌇 L'après-midi</div>
+<div class="bouton" onclick="choisir(this)">🌙 Le soir</div>
+</div>
+
+<h2>4. Ce jour-là, tu veux qu'on fasse quoi ?</h2>
+<div class="choix" data-q="Activite">
+<div class="bouton" onclick="choisir(this)">🍽️ On mange ensemble</div>
+<div class="bouton" onclick="choisir(this)">🚶 On se promène, on discute</div>
+<div class="bouton" onclick="choisir(this)">🎬 On regarde un film</div>
+<div class="bouton" onclick="choisir(this)">💬 On parle, juste nous deux</div>
+</div>
+
+<h2>5. Tu veux que j'apporte quoi ?</h2>
+<div class="choix" data-q="Apporter">
+<div class="bouton" onclick="choisir(this)">🍰 Un petit gâteau</div>
+<div class="bouton" onclick="choisir(this)">🌹 Des fleurs</div>
+<div class="bouton" onclick="choisir(this)">🍗 À manger</div>
+<div class="bouton" onclick="choisir(this)">❤️ Juste toi, c'est assez</div>
+</div>
+
+<h2>6. Dis-moi ce que tu veux vraiment ce jour-là</h2>
+<textarea id="mot" rows="3" placeholder="Écris-moi ici, mon amour... Ce que tu veux, ce que tu attends..."></textarea>
+
+<br>
+<button class="envoyer" onclick="envoyer()">Envoyer à Narcisse ❤️</button>
+
+<div id="resultat"></div>
+
+<script>
+let reponses = {};
+function choisir(el){
+let groupe = el.parentElement;
+let question = groupe.getAttribute('data-q');
+groupe.querySelectorAll('.bouton').forEach(b=>b.classList.remove('choisi'));
+el.classList.add('choisi');
+reponses[question] = el.innerText;
+}
+function envoyer(){
+let mot = document.getElementById('mot').value;
+let texte = "NOTRE JOURNEE - REPONSE D'ASTRIDE %0A%0A";
+texte += "1. Jour : " + (reponses['Jour']||'Pas choisi') + "%0A";
+texte += "2. Lieu : " + (reponses['Lieu']||'Pas choisi') + "%0A";
+texte += "3. Heure : " + (reponses['Heure']||'Pas choisi') + "%0A";
+texte += "4. Activite : " + (reponses['Activite']||'Pas choisi') + "%0A";
+texte += "5. Apporter : " + (reponses['Apporter']||'Pas choisi') + "%0A";
+texte += "6. Son mot : " + mot;
+document.getElementById('resultat').style.display='block';
+document.getElementById('resultat').innerHTML="<h3>Merci mon amour ❤️</h3><p>J'ai bien noté. Je vais tout préparer comme tu veux.</p><br><a href='https://wa.me/229XXXXXXXXX?text="+texte+"' style='background:#25D366;color:white;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold'>Envoyer sur WhatsApp</a>";
+window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
