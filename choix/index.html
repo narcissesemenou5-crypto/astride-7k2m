@@ -256,9 +256,37 @@ const JOUR_J=Date.parse("2026-12-19T00:00:00+01:00");  /* notre journée */
 
 /* Mini-quiz : ok = numéros des bonnes réponses (0 = première) */
 const QUIZ=[
- {q:"Où nous sommes-nous croisés pour la première fois, en uniforme ?",o:["À la plage","À l’ENA","À l’église","Au marché"],ok:[1],bravo:"Exact. Tout a commencé là. 🎓"},
- {q:"Notre petit code DCT, c’est combien de lettres ?",o:["2","3","4","5"],ok:[1],bravo:"Trois lettres, et tout un monde derrière. 😅"},
- {q:"Comment je t’appelle quand je suis de bonne humeur ?",o:["Lakata chou","Mon Évidence","Ma Petite Maman","Tous à la fois 😄"],ok:[0,1,2,3],bravo:"Tous ces noms sont pour toi. ❤️"}
+ {
+  q:"Où nous sommes-nous rencontrés pour la première fois ?",
+  o:[
+   "À l'église",
+   "À la plage",
+   "Au marché",
+   "À l'École Nationale d'Administration du Bénin"
+  ],
+  ok:[3],
+  bravo:"Exact ! À l'ENA, là où notre histoire a commencé. ❤️"
+ },
+ {
+  q:"Que signifie le sigle DCT ?",
+  o:[
+   "Direction du Contrôle Technique",
+   "Direction des Communications et des Télécommunications",
+   "Direction des Collectivités Territoriales"
+  ],
+  ok:[2],
+  bravo:"Bravo ! Tu connais bien tes classiques. 😘"
+ },
+ {
+  q:"Quelle est la date à laquelle nous nous sommes mis ensemble ?",
+  o:[
+   "20 février 2025",
+   "20 janvier 2024",
+   "11 novembre 2023"
+  ],
+  ok:[0],
+  bravo:"Le 20 février 2025… Une date que je n'oublierai jamais. ❤️"
+ }
 ];
 
 /* Un petit mot par jour : 21 cartes, du 29 novembre au 19 décembre */
